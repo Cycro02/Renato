@@ -1,0 +1,7 @@
+node_modules/
+medical.db
+.env
+public/uploads/photos/*
+public/uploads/audio/*
+!public/uploads/photos/.gitkeep
+!public/uploads/audio/.gitkeep

@@ -1,0 +1,26 @@
+{
+  "name": "nfc-medical-bracelet",
+  "version": "1.0.0",
+  "description": "Sistema de pulsera médica NFC con perfiles de emergencia",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://local_proxy@127.0.0.1:37451/git/Cycro02/Renato"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.6.2",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "multer": "^2.1.1",
+    "uuid": "^13.0.0"
+  }
+}

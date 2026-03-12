@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1565C0">
+  <title>Perfil Médico</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    /* Pulse animation on emergency banner */
+    .pulse-dot {
+      width: 8px; height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      animation: pulse 1.2s ease infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.5; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Emergency banner -->
+  <div class="emergency-banner">
+    <span class="pulse-dot"></span>
+    INFORMACIÓN MÉDICA DE EMERGENCIA
+    <span class="pulse-dot"></span>
+  </div>
+
+  <div class="profile-page">
+    <!-- Loading state -->
+    <div id="loader" class="loader" style="color:#fff;">
+      <div class="spinner" style="border-color:rgba(255,255,255,0.3); border-top-color:#fff;"></div>
+      Cargando información médica...
+    </div>
+
+    <!-- Error state -->
+    <div id="error-state" style="display:none; text-align:center; padding:3rem 1rem; color:#fff;">
+      <svg viewBox="0 0 24 24" style="width:64px;height:64px;fill:rgba(255,255,255,0.6);margin:0 auto 1rem;">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+      </svg>
+      <h2 style="font-size:1.2rem;margin-bottom:.5rem;">Perfil no encontrado</h2>
+      <p style="opacity:.7;font-size:.875rem;">Este enlace no corresponde a ningún perfil registrado.</p>
+    </div>
+
+    <!-- Profile card -->
+    <div id="profile-card" class="profile-card" style="display:none;">
+
+      <!-- HERO -->
+      <div class="profile-hero">
+        <div class="profile-photo-wrap">
+          <div id="photo-placeholder" class="profile-photo-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+          </div>
+          <img id="profile-photo" class="profile-photo" style="display:none;" alt="Foto de perfil">
+          <span id="blood-badge" class="blood-type-badge" style="display:none;"></span>
+        </div>
+        <h1 class="profile-name" id="profile-name">—</h1>
+        <p class="profile-age" id="profile-age"></p>
+      </div>
+
+      <!-- BODY -->
+      <div class="profile-body">
+
+        <!-- Medical info -->
+        <div class="profile-section">
+          <div class="section-header">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+            Información Médica
+          </div>
+          <div class="section-body">
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="info-label">Tipo de Sangre</span>
+                <span class="info-value" id="info-blood">—</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Fecha de Nacimiento</span>
+                <span class="info-value" id="info-dob">—</span>
+              </div>
+              <div class="info-item full-width">
+                <span class="info-label">Alergias</span>
+                <div id="info-allergies"></div>
+              </div>
+              <div class="info-item full-width">
+                <span class="info-label">Condiciones Médicas</span>
+                <span class="info-value" id="info-conditions"></span>
+              </div>
+              <div class="info-item full-width">
+                <span class="info-label">Medicamentos</span>
+                <span class="info-value" id="info-medications"></span>
+              </div>
+              <div class="info-item full-width" id="notes-row" style="display:none;">
+                <span class="info-label">Notas Adicionales</span>
+                <span class="info-value" id="info-notes"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audio message -->
+        <div class="profile-section" id="audio-section" style="display:none;">
+          <div class="section-header">
+            <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+            Mensaje de Voz
+          </div>
+          <div class="section-body">
+            <div class="audio-wrap">
+              <p class="audio-label">
+                <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                Mensaje de voz del titular
+              </p>
+              <audio id="profile-audio" controls preload="metadata"></audio>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emergency contacts -->
+        <div class="profile-section">
+          <div class="section-header">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            Contactos de Emergencia
+          </div>
+          <div class="section-body">
+            <!-- Location status -->
+            <div id="location-status" class="location-status loading" style="margin-bottom:.875rem;">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <span id="location-text">Obteniendo ubicación GPS...</span>
+            </div>
+
+            <div class="contact-list" id="contact-list">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="profile-footer">
+        Pulsera Médica NFC &bull; Escanea en caso de emergencia &bull; Información confidencial
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toasts"></div>
+
+  <script src="/js/profile.js"></script>
+</body>
+</html>
