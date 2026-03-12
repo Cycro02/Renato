@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel Admin — Pulsera Médica NFC</title>
+  <title>Admin — Pulsera Médica NFC</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -12,80 +12,83 @@
     <!-- Topbar -->
     <header class="admin-topbar">
       <div class="topbar-brand">
-        <svg viewBox="0 0 24 24">
-          <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
-        </svg>
-        <span>Pulsera Médica NFC</span>
+        <div class="topbar-brand-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+        </div>
+        <div class="topbar-brand-text">
+          <span>Pulsera Médica NFC</span>
+          <small>Panel de Administración</small>
+        </div>
       </div>
       <div class="topbar-actions">
-        <a href="/admin/new" class="btn btn-success btn-sm">
-          <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
-          Nuevo Perfil
+        <a href="/admin/new" class="topbar-btn topbar-btn-add">
+          <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          <span>Nuevo</span>
         </a>
+        <button class="topbar-btn topbar-btn-cfg" onclick="openPwModal()">
+          <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          <span>Contraseña</span>
+        </button>
         <form action="/admin/logout" method="POST" style="display:inline;">
-          <button type="submit" class="btn btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.5);">
-            <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
-            Salir
+          <button type="submit" class="topbar-btn topbar-btn-out">
+            <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+            <span>Salir</span>
           </button>
         </form>
       </div>
     </header>
 
-    <!-- Main content -->
     <main class="admin-main container-wide">
 
       <!-- Stats -->
       <div class="stats-row">
         <div class="stat-card">
-          <div class="stat-icon">
-            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-          </div>
-          <div>
-            <div class="stat-num" id="stat-total">0</div>
-            <div class="stat-lbl">Perfiles</div>
-          </div>
+          <div class="stat-icon stat-teal"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+          <div><div class="stat-num" id="stat-total">0</div><div class="stat-lbl">Total Perfiles</div></div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-          </div>
-          <div>
-            <div class="stat-num" id="stat-nfc">NFC</div>
-            <div class="stat-lbl">Listo para usar</div>
-          </div>
+          <div class="stat-icon stat-green"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+          <div><div class="stat-num" id="stat-active">0</div><div class="stat-lbl">Activos</div></div>
         </div>
         <div class="stat-card">
-          <div class="stat-icon">
-            <svg viewBox="0 0 24 24" style="fill:var(--whatsapp)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          </div>
-          <div>
-            <div class="stat-num" id="stat-contacts">—</div>
-            <div class="stat-lbl">Con contactos</div>
-          </div>
+          <div class="stat-icon stat-blue"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+          <div><div class="stat-num" id="stat-contacts">0</div><div class="stat-lbl">Con Contactos</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-purple"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></div>
+          <div><div class="stat-num" id="stat-scans">0</div><div class="stat-lbl">Escaneos</div></div>
         </div>
       </div>
 
       <!-- Toolbar -->
       <div class="page-header">
-        <h2 style="color:var(--text);">Perfiles Médicos</h2>
-        <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;">
+        <h2>Perfiles Médicos</h2>
+        <div class="toolbar">
           <div class="search-bar">
             <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
             <input type="text" id="search-input" placeholder="Buscar por nombre...">
           </div>
-          <a href="/admin/new" class="btn btn-primary">
-            <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          <select class="filter-select" id="blood-filter">
+            <option value="">Todos los tipos</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+          <select class="filter-select" id="status-filter">
+            <option value="">Todos los estados</option>
+            <option value="active">Activos</option>
+            <option value="inactive">Inactivos</option>
+          </select>
+          <a href="/admin/new" class="btn btn-primary btn-sm">
+            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
             Nuevo Perfil
           </a>
         </div>
       </div>
 
-      <!-- Users grid -->
       <div class="users-grid" id="users-grid">
-        <div class="loader" style="grid-column:1/-1;">
-          <div class="spinner"></div>
-          Cargando perfiles...
-        </div>
+        <div class="loader"><div class="spinner"></div>Cargando perfiles...</div>
       </div>
     </main>
   </div>
@@ -93,38 +96,82 @@
   <!-- QR Modal -->
   <div class="modal-overlay" id="qr-modal">
     <div class="modal">
-      <div class="modal-header">Código QR / Enlace NFC</div>
-      <div class="qr-wrap" id="qr-content">
-        <canvas id="qr-canvas"></canvas>
-        <p class="qr-url" id="qr-url-text"></p>
-        <button class="btn btn-ghost" onclick="copyQrUrl()">
-          <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-          Copiar enlace
-        </button>
+      <div class="modal-header">
+        <h3>Código QR / Enlace NFC</h3>
+        <button class="modal-close" onclick="closeQrModal()">✕</button>
       </div>
-      <div class="modal-footer">
-        <button class="btn btn-ghost" onclick="closeQrModal()">Cerrar</button>
+      <div class="qr-container">
+        <div class="qr-image-wrap" id="qr-image-wrap">
+          <div class="qr-loader"><div class="spinner"></div><span>Generando QR...</span></div>
+        </div>
+        <p class="qr-url-box" id="qr-url-text"></p>
+        <div class="qr-actions">
+          <button class="btn btn-ghost btn-sm" onclick="copyQrUrl()">
+            <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+            Copiar Enlace
+          </button>
+          <a class="btn btn-primary btn-sm" id="qr-download-btn" download="qr-nfc.png">
+            <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            Descargar QR
+          </a>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Delete confirm modal -->
+  <!-- Delete Modal -->
   <div class="modal-overlay" id="delete-modal">
     <div class="modal">
-      <div class="modal-header" style="color:var(--accent);">Eliminar Perfil</div>
-      <div class="modal-body">¿Estás seguro que deseas eliminar este perfil? Esta acción <strong>no se puede deshacer</strong>.</div>
+      <div class="modal-header">
+        <h3 style="color:var(--accent);">Eliminar Perfil</h3>
+        <button class="modal-close" onclick="closeDeleteModal()">✕</button>
+      </div>
+      <div class="modal-body">¿Estás seguro que deseas eliminar este perfil? Esta acción <strong>no se puede deshacer</strong> y se perderá toda la información médica.</div>
       <div class="modal-footer">
-        <button class="btn btn-ghost" onclick="closeDeleteModal()">Cancelar</button>
-        <button class="btn btn-danger" id="confirm-delete-btn">Eliminar</button>
+        <button class="btn btn-ghost-muted btn-sm" onclick="closeDeleteModal()">Cancelar</button>
+        <button class="btn btn-danger btn-sm" id="confirm-delete-btn">
+          <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          Sí, eliminar
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div class="toast-container" id="toasts"></div>
+  <!-- Change Password Modal -->
+  <div class="modal-overlay" id="pw-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Cambiar Contraseña</h3>
+        <button class="modal-close" onclick="closePwModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;flex-direction:column;gap:.875rem;">
+          <div class="form-group">
+            <label>Contraseña actual</label>
+            <input type="password" id="pw-current" placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label>Nueva contraseña</label>
+            <input type="password" id="pw-new" placeholder="Mínimo 6 caracteres">
+          </div>
+          <div class="form-group">
+            <label>Confirmar nueva contraseña</label>
+            <input type="password" id="pw-confirm" placeholder="Repetir contraseña">
+          </div>
+          <div id="pw-error" style="display:none;background:var(--accent-bg);color:var(--accent-dark);padding:.5rem .75rem;border-radius:6px;font-size:.8rem;font-weight:600;"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost-muted btn-sm" onclick="closePwModal()">Cancelar</button>
+        <button class="btn btn-primary btn-sm" id="pw-save-btn" onclick="savePassword()">
+          <svg viewBox="0 0 24 24"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+          Guardar
+        </button>
+      </div>
+    </div>
+  </div>
 
-  <!-- QR lib (lightweight) -->
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <div class="toast-container" id="toasts"></div>
   <script src="/js/admin.js"></script>
 </body>
 </html>

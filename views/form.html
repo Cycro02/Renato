@@ -8,19 +8,20 @@
 </head>
 <body>
   <div class="admin-layout">
-
-    <!-- Topbar -->
     <header class="admin-topbar">
       <div class="topbar-brand">
-        <svg viewBox="0 0 24 24">
-          <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
-        </svg>
-        <span>Pulsera Médica NFC</span>
+        <div class="topbar-brand-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+        </div>
+        <div class="topbar-brand-text">
+          <span>Pulsera Médica NFC</span>
+          <small>Panel de Administración</small>
+        </div>
       </div>
       <div class="topbar-actions">
-        <a href="/admin" class="btn btn-ghost btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.5);">
-          <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-          Volver
+        <a href="/admin" class="topbar-btn topbar-btn-cfg">
+          <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          <span>Volver</span>
         </a>
       </div>
     </header>
@@ -31,13 +32,18 @@
       <form id="profile-form" style="display:none;" enctype="multipart/form-data">
         <div class="form-card">
           <div class="form-header">
-            <h2 id="form-title">Nuevo Perfil</h2>
-            <p id="form-subtitle">Completa la información médica del titular de la pulsera</p>
+            <div class="form-header-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            </div>
+            <div>
+              <h2 id="form-title">Nuevo Perfil</h2>
+              <p id="form-subtitle">Completa la información médica del titular de la pulsera</p>
+            </div>
           </div>
 
           <div class="form-body">
 
-            <!-- PERSONAL -->
+            <!-- Personal -->
             <div class="form-section">
               <div class="form-section-title">
                 <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
@@ -45,27 +51,25 @@
               </div>
               <div class="form-row">
                 <div class="form-group" style="grid-column:1/-1;">
-                  <label for="name">Nombre Completo <span style="color:var(--accent)">*</span></label>
+                  <label>Nombre Completo <span style="color:var(--accent)">*</span></label>
                   <input type="text" id="name" name="name" placeholder="Ej: María García López" required>
                 </div>
                 <div class="form-group">
-                  <label for="birth_date">Fecha de Nacimiento</label>
+                  <label>Fecha de Nacimiento</label>
                   <input type="date" id="birth_date" name="birth_date">
                 </div>
                 <div class="form-group">
-                  <label for="blood_type">Tipo de Sangre</label>
+                  <label>Tipo de Sangre</label>
                   <select id="blood_type" name="blood_type">
                     <option value="">— Seleccionar —</option>
-                    <option>A+</option><option>A-</option>
-                    <option>B+</option><option>B-</option>
-                    <option>AB+</option><option>AB-</option>
-                    <option>O+</option><option>O-</option>
+                    <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                    <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
                   </select>
                 </div>
               </div>
             </div>
 
-            <!-- MEDICAL -->
+            <!-- Medical -->
             <div class="form-section">
               <div class="form-section-title">
                 <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
@@ -73,25 +77,25 @@
               </div>
               <div class="form-row single">
                 <div class="form-group">
-                  <label for="allergies">Alergias</label>
-                  <textarea id="allergies" name="allergies" placeholder="Ej: Penicilina, Mariscos, Polen (separadas por coma)"></textarea>
+                  <label>Alergias <span style="font-weight:400;color:var(--text-light)">(separadas por coma)</span></label>
+                  <textarea id="allergies" name="allergies" placeholder="Ej: Penicilina, Mariscos, Polen"></textarea>
                 </div>
                 <div class="form-group">
-                  <label for="conditions">Condiciones Médicas</label>
+                  <label>Condiciones Médicas</label>
                   <textarea id="conditions" name="conditions" placeholder="Ej: Diabetes tipo 2, Hipertensión"></textarea>
                 </div>
                 <div class="form-group">
-                  <label for="medications">Medicamentos Actuales</label>
+                  <label>Medicamentos Actuales</label>
                   <textarea id="medications" name="medications" placeholder="Ej: Metformina 500mg, Losartán 50mg"></textarea>
                 </div>
                 <div class="form-group">
-                  <label for="notes">Notas Adicionales</label>
+                  <label>Notas Adicionales</label>
                   <textarea id="notes" name="notes" placeholder="Cualquier información importante adicional..."></textarea>
                 </div>
               </div>
             </div>
 
-            <!-- MEDIA -->
+            <!-- Photo -->
             <div class="form-section">
               <div class="form-section-title">
                 <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
@@ -100,9 +104,9 @@
               <div class="file-upload">
                 <div class="file-drop" id="photo-drop">
                   <input type="file" name="photo" id="photo-input" accept="image/*">
-                  <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
-                  <p><strong>Haz clic</strong> o arrastra una imagen aquí</p>
-                  <p style="font-size:.75rem;margin-top:.25rem;">JPG, PNG, WebP — Máx. 5 MB</p>
+                  <div class="file-drop-icon"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg></div>
+                  <p><strong>Haz clic</strong> o arrastra una imagen</p>
+                  <p style="font-size:.72rem;margin-top:.25rem;color:var(--text-light);">JPG, PNG, WebP · Máx. 5 MB</p>
                 </div>
                 <div id="photo-preview" class="file-preview" style="display:none;">
                   <img id="photo-preview-img" alt="Vista previa">
@@ -111,22 +115,23 @@
                 </div>
                 <div id="current-photo" style="display:none;" class="file-preview">
                   <img id="current-photo-img" alt="Foto actual">
-                  <span>Foto actual (dejar vacío para conservar)</span>
+                  <span style="font-size:.78rem;color:var(--text-muted);">Foto actual — deja vacío para conservarla</span>
                 </div>
               </div>
             </div>
 
+            <!-- Audio -->
             <div class="form-section">
               <div class="form-section-title">
                 <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-                Mensaje de Voz (20–30 segundos)
+                Mensaje de Voz <span style="font-weight:400;font-size:.85em;color:var(--text-muted)">(20–30 segundos)</span>
               </div>
               <div class="file-upload">
                 <div class="file-drop" id="audio-drop">
                   <input type="file" name="audio" id="audio-input" accept="audio/*">
-                  <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-                  <p><strong>Haz clic</strong> o arrastra un audio aquí</p>
-                  <p style="font-size:.75rem;margin-top:.25rem;">MP3, WAV, OGG — Máx. 10 MB</p>
+                  <div class="file-drop-icon"><svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+                  <p><strong>Haz clic</strong> o arrastra un audio</p>
+                  <p style="font-size:.72rem;margin-top:.25rem;color:var(--text-light);">MP3, WAV, OGG · Máx. 10 MB</p>
                 </div>
                 <div id="audio-preview" class="file-preview" style="display:none;">
                   <audio id="audio-preview-player" controls style="flex:1;"></audio>
@@ -134,65 +139,65 @@
                 </div>
                 <div id="current-audio" style="display:none;" class="file-preview">
                   <audio id="current-audio-player" controls style="flex:1;"></audio>
-                  <span>Audio actual (dejar vacío para conservar)</span>
+                  <span style="font-size:.78rem;color:var(--text-muted);">Audio actual — deja vacío para conservarlo</span>
                 </div>
               </div>
             </div>
 
-            <!-- CONTACTS -->
+            <!-- Contacts -->
             <div class="form-section">
               <div class="form-section-title">
                 <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
                 Contactos de Emergencia
               </div>
 
-              <div style="background:var(--bg);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1rem;">
-                <p style="font-size:.8rem;font-weight:700;color:var(--text-muted);margin-bottom:.875rem;text-transform:uppercase;letter-spacing:.5px;">Contacto 1</p>
+              <div class="contact-box">
+                <div class="contact-box-title">
+                  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  Contacto 1
+                </div>
                 <div class="form-row">
+                  <div class="form-group"><label>Nombre</label><input type="text" id="contact1_name" name="contact1_name" placeholder="Ej: Carlos García"></div>
                   <div class="form-group">
-                    <label for="contact1_name">Nombre</label>
-                    <input type="text" id="contact1_name" name="contact1_name" placeholder="Ej: Carlos García">
-                  </div>
-                  <div class="form-group">
-                    <label for="contact1_phone">Teléfono WhatsApp</label>
+                    <label>Teléfono WhatsApp</label>
                     <div class="input-group">
-                      <div class="input-group-icon" style="background:var(--whatsapp);">
+                      <div class="input-group-icon" style="background:var(--whatsapp);border-right-color:rgba(0,0,0,0.1);">
                         <svg viewBox="0 0 24 24" style="fill:#fff;width:16px;height:16px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                       </div>
                       <input type="tel" id="contact1_phone" name="contact1_phone" placeholder="+521234567890">
                     </div>
-                    <small style="font-size:.72rem;color:var(--text-muted);">Incluir código de país, ej: +52...</small>
+                    <small style="font-size:.7rem;color:var(--text-light);">Incluir código de país: +52, +1, +57...</small>
                   </div>
                 </div>
               </div>
 
-              <div style="background:var(--bg);border-radius:var(--radius-sm);padding:1rem;">
-                <p style="font-size:.8rem;font-weight:700;color:var(--text-muted);margin-bottom:.875rem;text-transform:uppercase;letter-spacing:.5px;">Contacto 2</p>
+              <div class="contact-box">
+                <div class="contact-box-title">
+                  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  Contacto 2
+                </div>
                 <div class="form-row">
+                  <div class="form-group"><label>Nombre</label><input type="text" id="contact2_name" name="contact2_name" placeholder="Ej: Ana López"></div>
                   <div class="form-group">
-                    <label for="contact2_name">Nombre</label>
-                    <input type="text" id="contact2_name" name="contact2_name" placeholder="Ej: Ana López">
-                  </div>
-                  <div class="form-group">
-                    <label for="contact2_phone">Teléfono WhatsApp</label>
+                    <label>Teléfono WhatsApp</label>
                     <div class="input-group">
-                      <div class="input-group-icon" style="background:var(--whatsapp);">
+                      <div class="input-group-icon" style="background:var(--whatsapp);border-right-color:rgba(0,0,0,0.1);">
                         <svg viewBox="0 0 24 24" style="fill:#fff;width:16px;height:16px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                       </div>
                       <input type="tel" id="contact2_phone" name="contact2_phone" placeholder="+521234567890">
                     </div>
-                    <small style="font-size:.72rem;color:var(--text-muted);">Incluir código de país, ej: +52...</small>
+                    <small style="font-size:.7rem;color:var(--text-light);">Incluir código de país: +52, +1, +57...</small>
                   </div>
                 </div>
               </div>
             </div>
 
-          </div><!-- /form-body -->
+          </div>
 
           <div class="form-footer">
-            <a href="/admin" class="btn btn-ghost">Cancelar</a>
+            <a href="/admin" class="btn btn-ghost-muted btn-sm">Cancelar</a>
             <button type="submit" class="btn btn-primary" id="save-btn">
-              <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
               Guardar Perfil
             </button>
           </div>

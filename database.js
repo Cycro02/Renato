@@ -19,6 +19,9 @@ db.exec(`
     contact1_phone TEXT,
     contact2_name TEXT,
     contact2_phone TEXT,
+    status TEXT DEFAULT 'active',
+    scan_count INTEGER DEFAULT 0,
+    last_scanned_at DATETIME,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
   );
@@ -29,6 +32,12 @@ db.exec(`
     password TEXT NOT NULL
   );
 `);
+
+// Migrate: add new columns for existing installs
+const cols = db.pragma('table_info(users)').map(c => c.name);
+if (!cols.includes('status'))          db.exec("ALTER TABLE users ADD COLUMN status TEXT DEFAULT 'active'");
+if (!cols.includes('scan_count'))      db.exec("ALTER TABLE users ADD COLUMN scan_count INTEGER DEFAULT 0");
+if (!cols.includes('last_scanned_at')) db.exec("ALTER TABLE users ADD COLUMN last_scanned_at DATETIME");
 
 // Seed default admin if not exists
 const admin = db.prepare('SELECT * FROM admins WHERE username = ?').get('admin');
