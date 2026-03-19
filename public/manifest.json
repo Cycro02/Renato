@@ -1,0 +1,28 @@
+{
+  "name": "Pulsera Médica NFC",
+  "short_name": "MedBracelet",
+  "description": "Sistema de pulseras NFC con información médica de emergencia",
+  "start_url": "/admin",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4FAFA",
+  "theme_color": "#00897B",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='4' fill='%2300897B'/><path d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z' fill='white'/></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["medical", "health", "utilities"],
+  "shortcuts": [
+    {
+      "name": "Nuevo Perfil",
+      "short_name": "Nuevo",
+      "url": "/admin/new",
+      "description": "Crear un nuevo perfil médico"
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha Médica — Pulsera NFC</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; color: #1a2e2a; }
+
+    .page { max-width: 760px; margin: 2rem auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+
+    /* Header */
+    .print-header { background: linear-gradient(135deg, #00695C, #00897B); color: #fff; padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1.5rem; }
+    .print-photo { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.5); flex-shrink: 0; background: rgba(255,255,255,.2); }
+    .print-photo-placeholder { width: 80px; height: 80px; border-radius: 50%; border: 3px solid rgba(255,255,255,.4); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .print-photo-placeholder svg { width: 42px; height: 42px; fill: rgba(255,255,255,.7); }
+    .print-header-info { flex: 1; }
+    .print-name { font-size: 1.5rem; font-weight: 800; letter-spacing: -.3px; }
+    .print-age { font-size: .85rem; opacity: .85; margin-top: .2rem; }
+    .blood-badge { display: inline-block; background: rgba(255,255,255,.25); color: #fff; font-size: 1rem; font-weight: 900; padding: .25rem .7rem; border-radius: 999px; border: 2px solid rgba(255,255,255,.4); margin-top: .4rem; }
+    .emergency-label { font-size: .6rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; opacity: .7; display: block; margin-bottom: .1rem; }
+    .print-qr { display: flex; flex-direction: column; align-items: center; gap: .35rem; flex-shrink: 0; }
+    .print-qr img { width: 90px; height: 90px; border-radius: 6px; }
+    .print-qr-label { font-size: .55rem; opacity: .75; text-align: center; }
+
+    /* Body */
+    .print-body { padding: 1.5rem 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .print-section { }
+    .print-section.full { grid-column: 1 / -1; }
+    .section-title { font-size: .65rem; font-weight: 800; text-transform: uppercase; letter-spacing: .8px; color: #00897B; margin-bottom: .5rem; border-bottom: 1.5px solid #E0F2F1; padding-bottom: .3rem; display: flex; align-items: center; gap: .35rem; }
+    .section-title svg { width: 12px; height: 12px; fill: currentColor; }
+    .info-row { display: flex; gap: .5rem; margin-bottom: .35rem; font-size: .82rem; }
+    .info-label { font-weight: 700; color: #546e7a; min-width: 100px; flex-shrink: 0; }
+    .info-value { color: #1a2e2a; }
+    .info-value.empty { color: #9e9e9e; font-style: italic; }
+    .allergy-tag { display: inline-block; background: #FFF3E0; color: #E65100; padding: .1rem .4rem; border-radius: 999px; font-size: .72rem; font-weight: 700; margin: .1rem .15rem .1rem 0; }
+
+    /* Emergency action */
+    .emergency-box { background: #FFF3E0; border-left: 4px solid #F57C00; border-radius: 4px; padding: .65rem .875rem; font-size: .82rem; color: #1a2e2a; }
+    .emergency-box-title { font-size: .6rem; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: #E65100; margin-bottom: .3rem; }
+
+    /* Donor */
+    .donor-row { display: flex; align-items: center; gap: .5rem; font-size: .82rem; font-weight: 700; padding: .4rem .6rem; border-radius: 6px; }
+    .donor-yes { background: #E8F5E9; color: #2E7D32; }
+    .donor-no  { background: #f5f5f5; color: #757575; }
+    .donor-row svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+
+    /* Contact */
+    .contact-row { padding: .45rem 0; border-bottom: 1px dashed #E0F2F1; }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-name { font-weight: 700; font-size: .85rem; }
+    .contact-phone { font-size: .78rem; color: #00695C; }
+
+    /* Footer */
+    .print-footer { background: #F4FAFA; border-top: 1px solid #E0F2F1; padding: .75rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .print-footer-text { font-size: .65rem; color: #78909C; }
+    .print-btn-row { display: flex; gap: .75rem; justify-content: center; padding: 1rem; border-top: 1px solid #E0F2F1; }
+    .btn { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem 1.2rem; border-radius: 999px; border: none; font-size: .82rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: all .15s; }
+    .btn-primary { background: #00897B; color: #fff; }
+    .btn-primary:hover { background: #00695C; }
+    .btn-ghost { background: #fff; color: #546e7a; border: 1.5px solid #B2DFDB; }
+    .btn-ghost:hover { border-color: #00897B; color: #00897B; }
+    .btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+    /* Loader / error */
+    .center-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem; gap: 1rem; color: #546e7a; }
+    .spinner { width: 32px; height: 32px; border: 3px solid #E0F2F1; border-top-color: #00897B; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; border-radius: 0; margin: 0; max-width: 100%; }
+      .print-btn-row { display: none !important; }
+      .print-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .emergency-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .donor-yes, .donor-no { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    @media (max-width: 600px) {
+      .print-body { grid-template-columns: 1fr; }
+      .print-section.full { grid-column: 1; }
+      .print-header { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div id="loader" class="page center-state">
+    <div class="spinner"></div>
+    <p>Cargando ficha médica...</p>
+  </div>
+
+  <div id="error-state" class="page center-state" style="display:none;">
+    <svg viewBox="0 0 24 24" style="width:48px;height:48px;fill:#EF5350;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+    <h3>Perfil no encontrado</h3>
+    <a href="/admin" class="btn btn-primary">Volver al panel</a>
+  </div>
+
+  <div id="print-card" class="page" style="display:none;">
+    <!-- Header -->
+    <div class="print-header">
+      <div id="photo-wrap"></div>
+      <div class="print-header-info">
+        <span class="emergency-label">Ficha Médica de Emergencia</span>
+        <div class="print-name" id="h-name"></div>
+        <div class="print-age" id="h-age"></div>
+        <div id="h-blood"></div>
+      </div>
+      <div class="print-qr">
+        <img id="qr-img" alt="QR NFC">
+        <div class="print-qr-label">Escanear para<br>perfil completo</div>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="print-body">
+
+      <!-- Medical info -->
+      <div class="print-section">
+        <div class="section-title">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+          Información Médica
+        </div>
+        <div class="info-row"><span class="info-label">Tipo de Sangre</span><span class="info-value" id="m-blood"></span></div>
+        <div class="info-row"><span class="info-label">Alergias</span><span class="info-value" id="m-allergies"></span></div>
+        <div class="info-row"><span class="info-label">Condiciones</span><span class="info-value" id="m-conditions"></span></div>
+        <div class="info-row"><span class="info-label">Medicamentos</span><span class="info-value" id="m-medications"></span></div>
+        <div class="info-row" id="m-notes-row" style="display:none;"><span class="info-label">Notas</span><span class="info-value" id="m-notes"></span></div>
+      </div>
+
+      <!-- Doctor & insurance -->
+      <div class="print-section">
+        <div id="doctor-block" style="display:none;">
+          <div class="section-title">
+            <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2zm0 12c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/></svg>
+            Médico Tratante
+          </div>
+          <div class="info-row"><span class="info-label">Doctor/a</span><span class="info-value" id="m-doctor-name"></span></div>
+          <div class="info-row" id="m-doctor-phone-row" style="display:none;"><span class="info-label">Teléfono</span><span class="info-value" id="m-doctor-phone"></span></div>
+        </div>
+        <div id="insurance-block" style="display:none; margin-top:.75rem;">
+          <div class="section-title">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+            Seguro Médico
+          </div>
+          <div class="info-row"><span class="info-label">Aseguradora</span><span class="info-value" id="m-ins-name"></span></div>
+          <div class="info-row" id="m-ins-num-row" style="display:none;"><span class="info-label">N° de Póliza</span><span class="info-value" id="m-ins-num"></span></div>
+        </div>
+      </div>
+
+      <!-- Emergency action -->
+      <div class="print-section full" id="emergency-block" style="display:none;">
+        <div class="emergency-box">
+          <div class="emergency-box-title">⚠ Acción de Emergencia — Qué hacer primero</div>
+          <div id="m-action"></div>
+        </div>
+      </div>
+
+      <!-- Donor -->
+      <div class="print-section">
+        <div class="section-title">
+          <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+          Donante de Órganos
+        </div>
+        <div id="m-donor"></div>
+      </div>
+
+      <!-- Contacts -->
+      <div class="print-section" id="contacts-block">
+        <div class="section-title">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          Contactos de Emergencia
+        </div>
+        <div id="m-contacts"></div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="print-footer">
+      <span class="print-footer-text">Pulsera Médica NFC • Información confidencial de emergencia</span>
+      <span class="print-footer-text" id="f-date"></span>
+    </div>
+
+    <div class="print-btn-row">
+      <a href="/admin" class="btn btn-ghost">
+        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        Volver al panel
+      </a>
+      <button class="btn btn-primary" onclick="window.print()">
+        <svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+        Imprimir / Guardar PDF
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const id = location.pathname.split('/').pop();
+
+    function esc(s) {
+      if (!s) return '';
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function calcAge(d) {
+      const b = new Date(d + 'T00:00:00'), now = new Date();
+      let a = now.getFullYear() - b.getFullYear();
+      if (now.getMonth() - b.getMonth() < 0 || (now.getMonth() === b.getMonth() && now.getDate() < b.getDate())) a--;
+      return a;
+    }
+
+    async function loadProfile() {
+      try {
+        const res = await fetch(`/api/profile/${id}`);
+        if (!res.ok) throw new Error();
+        const u = await res.json();
+        render(u);
+      } catch {
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('error-state').style.display = 'flex';
+      }
+    }
+
+    function render(u) {
+      document.title = `${u.name} — Ficha Médica`;
+
+      // Header
+      const photoWrap = document.getElementById('photo-wrap');
+      if (u.photo_url) {
+        photoWrap.innerHTML = `<img class="print-photo" src="${esc(u.photo_url)}" alt="${esc(u.name)}">`;
+      } else {
+        photoWrap.innerHTML = `<div class="print-photo-placeholder"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>`;
+      }
+
+      document.getElementById('h-name').textContent = u.name;
+      if (u.birth_date) {
+        const age = calcAge(u.birth_date);
+        const fmt = new Date(u.birth_date + 'T00:00:00').toLocaleDateString('es-MX', { day: '2-digit', month: 'long', year: 'numeric' });
+        document.getElementById('h-age').textContent = `${fmt}  ·  ${age} años`;
+      }
+      if (u.blood_type) {
+        document.getElementById('h-blood').innerHTML = `<span class="blood-badge">${esc(u.blood_type)}</span>`;
+      }
+
+      // QR
+      document.getElementById('qr-img').src = `/api/qr/${id}`;
+
+      // Medical
+      setText('m-blood', u.blood_type, 'No registrado');
+      if (u.allergies?.trim()) {
+        document.getElementById('m-allergies').innerHTML = u.allergies.split(',').map(a => `<span class="allergy-tag">${esc(a.trim())}</span>`).join('');
+      } else {
+        setEmpty('m-allergies', 'Ninguna registrada');
+      }
+      setText('m-conditions', u.conditions, 'Ninguna registrada');
+      setText('m-medications', u.medications, 'Ninguno registrado');
+      if (u.notes?.trim()) {
+        document.getElementById('m-notes-row').style.display = 'flex';
+        document.getElementById('m-notes').textContent = u.notes;
+      }
+
+      // Emergency action
+      if (u.emergency_action?.trim()) {
+        document.getElementById('emergency-block').style.display = 'block';
+        document.getElementById('m-action').textContent = u.emergency_action;
+      }
+
+      // Doctor
+      if (u.doctor_name?.trim()) {
+        document.getElementById('doctor-block').style.display = 'block';
+        document.getElementById('m-doctor-name').textContent = u.doctor_name;
+        if (u.doctor_phone?.trim()) {
+          document.getElementById('m-doctor-phone-row').style.display = 'flex';
+          document.getElementById('m-doctor-phone').textContent = u.doctor_phone;
+        }
+      }
+
+      // Insurance
+      if (u.insurance_name?.trim()) {
+        document.getElementById('insurance-block').style.display = 'block';
+        document.getElementById('m-ins-name').textContent = u.insurance_name;
+        if (u.insurance_number?.trim()) {
+          document.getElementById('m-ins-num-row').style.display = 'flex';
+          document.getElementById('m-ins-num').textContent = u.insurance_number;
+        }
+      }
+
+      // Donor
+      const donorEl = document.getElementById('m-donor');
+      if (u.organ_donor) {
+        donorEl.innerHTML = `<div class="donor-row donor-yes"><svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>Sí, donante de órganos registrado</div>`;
+      } else {
+        donorEl.innerHTML = `<div class="donor-row donor-no"><svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>No es donante de órganos</div>`;
+      }
+
+      // Contacts
+      const contacts = [
+        { name: u.contact1_name, phone: u.contact1_phone },
+        { name: u.contact2_name, phone: u.contact2_phone }
+      ].filter(c => c.name || c.phone);
+
+      const ct = document.getElementById('m-contacts');
+      if (contacts.length) {
+        ct.innerHTML = contacts.map((c, i) => `
+          <div class="contact-row">
+            <div class="contact-name">${esc(c.name || `Contacto ${i+1}`)}</div>
+            <div class="contact-phone">${esc(c.phone || '—')}</div>
+          </div>`).join('');
+      } else {
+        ct.innerHTML = '<p style="font-size:.8rem;color:#9e9e9e;">Ninguno registrado</p>';
+      }
+
+      // Footer date
+      document.getElementById('f-date').textContent = `Generado: ${new Date().toLocaleDateString('es-MX', { day: '2-digit', month: 'long', year: 'numeric' })}`;
+
+      document.getElementById('loader').style.display = 'none';
+      document.getElementById('print-card').style.display = 'block';
+    }
+
+    function setText(id, val, fallback) {
+      const el = document.getElementById(id);
+      if (val?.trim()) { el.textContent = val; }
+      else { setEmpty(id, fallback); }
+    }
+
+    function setEmpty(id, text) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.classList.add('empty');
+    }
+
+    loadProfile();
+  </script>
+</body>
+</html>

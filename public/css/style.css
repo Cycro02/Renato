@@ -297,3 +297,84 @@ audio { width: 100%; border-radius: var(--radius-sm); accent-color: var(--primar
   .p-section-body { padding: 0.75rem; }
   .info-grid { grid-column: 1fr; }
 }
+
+/* ─── Language Switcher ── */
+.lang-bar { display: flex; justify-content: flex-end; align-items: center; padding: 0.45rem 0.875rem; background: var(--primary-bg); border-bottom: 1px solid var(--border); gap: 0.3rem; }
+.lang-btn { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.22rem 0.6rem; border-radius: 999px; border: 1.5px solid var(--border-dark); background: #fff; font-size: 0.7rem; font-weight: 700; cursor: pointer; transition: all 0.15s; color: var(--text-muted); }
+.lang-btn:hover { border-color: var(--primary); color: var(--primary); }
+.lang-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.lang-bar-label { font-size: 0.65rem; color: var(--text-muted); font-weight: 600; margin-right: 0.4rem; letter-spacing: 0.5px; }
+
+/* ─── Profile Action Row ── */
+.profile-actions { display: flex; gap: 0.5rem; justify-content: center; padding: 0.7rem 1rem; background: #fff; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.btn-paction { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.38rem 0.875rem; border-radius: 999px; border: 1.5px solid var(--border-dark); background: #fff; font-size: 0.74rem; font-weight: 600; cursor: pointer; transition: all 0.18s; color: var(--text-muted); text-decoration: none; }
+.btn-paction:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-bg); }
+.btn-paction svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* ─── Emergency Action Box ── */
+.emergency-action-box { background: linear-gradient(90deg, #FFF3E0, #FFF8F0); border-left: 4px solid var(--warning); border-radius: var(--radius-sm); padding: 0.75rem 0.875rem; }
+.emergency-action-title { font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--warning); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.35rem; }
+.emergency-action-title svg { width: 13px; height: 13px; fill: currentColor; }
+.emergency-action-text { font-size: 0.875rem; color: var(--text); font-weight: 500; }
+
+/* ─── Organ Donor Badge ── */
+.donor-badge { display: flex; align-items: center; gap: 0.65rem; padding: 0.75rem 0.875rem; border-radius: var(--radius-sm); }
+.donor-yes { background: linear-gradient(90deg, var(--success-bg), #F9FBE7); border-left: 4px solid var(--success); }
+.donor-no  { background: var(--bg); border-left: 4px solid var(--border-dark); }
+.donor-badge svg { width: 24px; height: 24px; fill: currentColor; flex-shrink: 0; }
+.donor-yes svg { color: var(--success-dark); }
+.donor-no  svg { color: var(--text-light); }
+.donor-badge strong { font-size: 0.875rem; font-weight: 700; display: block; }
+.donor-yes strong { color: var(--success-dark); }
+.donor-no  strong { color: var(--text-muted); }
+.donor-badge span { font-size: 0.72rem; color: var(--text-muted); }
+
+/* ─── Call Button ── */
+.btn-call { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--success); color: #fff; border: none; border-radius: var(--radius-sm); padding: 0.52rem 0.875rem; font-weight: 700; font-size: 0.78rem; cursor: pointer; transition: all 0.18s; text-decoration: none; flex-shrink: 0; }
+.btn-call:hover { background: var(--success-dark); transform: scale(1.03); }
+.btn-call svg { width: 15px; height: 15px; fill: currentColor; }
+
+/* Contact actions row */
+.contact-btns { display: flex; gap: 0.4rem; flex-shrink: 0; }
+
+/* GPS accuracy */
+.gps-accuracy { font-size: 0.68rem; opacity: 0.8; margin-left: 0.3rem; }
+.btn-gps-retry { background: none; border: 1px solid currentColor; border-radius: 999px; padding: 0.1rem 0.45rem; font-size: 0.65rem; font-weight: 700; cursor: pointer; margin-left: 0.5rem; color: inherit; transition: opacity 0.15s; }
+.btn-gps-retry:hover { opacity: 0.7; }
+
+/* ─── Print Styles ── */
+@media print {
+  .emergency-banner { position: static !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .lang-bar, .profile-actions, .btn-wa, .btn-call, .contact-btns, .loc-status { display: none !important; }
+  .profile-page { background: white !important; padding: 0 !important; }
+  .profile-wrap { padding: 0 !important; max-width: 100% !important; }
+  .p-section { box-shadow: none !important; }
+  .p-section-header { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .profile-footer { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}
+
+/* ─── Groups ── */
+.group-badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.65rem; font-weight: 700; color: #fff; flex-shrink: 0; }
+.group-badge svg { width: 9px; height: 9px; fill: currentColor; }
+
+/* Groups Modal */
+.groups-list { display: flex; flex-direction: column; gap: 0.5rem; max-height: 260px; overflow-y: auto; }
+.group-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.6rem 0.75rem; background: var(--bg); border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.group-item-color { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+.group-item-info { flex: 1; min-width: 0; }
+.group-item-name { font-weight: 700; font-size: 0.82rem; color: var(--text); }
+.group-item-desc { font-size: 0.68rem; color: var(--text-muted); margin-top: 0.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.group-item-count { font-size: 0.65rem; font-weight: 700; color: var(--text-muted); background: var(--border); padding: 0.1rem 0.4rem; border-radius: 999px; flex-shrink: 0; }
+.group-item-actions { display: flex; gap: 0.3rem; flex-shrink: 0; }
+
+/* Color Swatches */
+.color-picker { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.35rem; }
+.color-swatch { width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid transparent; cursor: pointer; transition: all 0.15s; }
+.color-swatch:hover { transform: scale(1.18); }
+.color-swatch.selected { border-color: var(--text); }
+
+/* Group form inline */
+.group-form-inline { padding: 0.75rem; background: var(--primary-bg); border-radius: var(--radius-sm); border: 1px solid var(--primary-light); margin-top: 0.5rem; }
+.group-form-inline .form-group { margin-bottom: 0.5rem; }
+.group-form-inline .form-group:last-child { margin-bottom: 0; }
+.group-form-inline label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.25rem; display: block; }

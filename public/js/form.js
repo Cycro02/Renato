@@ -11,6 +11,8 @@
       ? 'Actualiza la información médica del titular'
       : 'Completa la información médica del titular de la pulsera';
 
+    await loadGroups();
+
     if (isEdit && userId) {
       await loadUser();
     } else {
@@ -19,6 +21,21 @@
 
     setupFileInputs();
     setupForm();
+  }
+
+  // ─── Load groups ──────────────────────────────────────────────────────────────
+  async function loadGroups() {
+    try {
+      const res = await fetch('/api/admin/groups');
+      const groups = await res.json();
+      const sel = document.getElementById('group_id');
+      groups.forEach(g => {
+        const opt = document.createElement('option');
+        opt.value = g.id;
+        opt.textContent = g.name;
+        sel.appendChild(opt);
+      });
+    } catch { /* silent — groups are optional */ }
   }
 
   // ─── Load existing user ──────────────────────────────────────────────────────
@@ -47,6 +64,16 @@
     setVal('contact1_phone', u.contact1_phone);
     setVal('contact2_name', u.contact2_name);
     setVal('contact2_phone', u.contact2_phone);
+    setVal('emergency_action', u.emergency_action);
+    setVal('doctor_name', u.doctor_name);
+    setVal('doctor_phone', u.doctor_phone);
+    setVal('insurance_name', u.insurance_name);
+    setVal('insurance_number', u.insurance_number);
+    setVal('group_id', u.group_id);
+    if (u.organ_donor) {
+      const cb = document.getElementById('organ_donor');
+      if (cb) cb.checked = true;
+    }
 
     // Current photo
     if (u.photo_url) {

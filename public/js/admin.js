@@ -1,8 +1,11 @@
 // ─── Admin Dashboard ──────────────────────────────────────────────────────────
 (function () {
   let allUsers = [];
+  let allGroups = [];
   let deleteTargetId = null;
   let currentQrId = null;
+  let editingGroupId = null;
+  let selectedColor = '#00897B';
 
   // ─── Load ────────────────────────────────────────────────────────────────────
   async function loadUsers() {
@@ -18,6 +21,27 @@
           <h3>Error al cargar</h3><p>Recarga la página</p>
         </div>`;
     }
+  }
+
+  async function loadGroups() {
+    try {
+      const res = await fetch('/api/admin/groups');
+      allGroups = await res.json();
+      populateGroupFilter();
+    } catch { /* silent */ }
+  }
+
+  function populateGroupFilter() {
+    const sel = document.getElementById('group-filter');
+    const current = sel.value;
+    sel.innerHTML = '<option value="">Todos los grupos</option>';
+    allGroups.forEach(g => {
+      const opt = document.createElement('option');
+      opt.value = g.id;
+      opt.textContent = g.name;
+      sel.appendChild(opt);
+    });
+    sel.value = current || '';
   }
 
   // ─── Stats ───────────────────────────────────────────────────────────────────
@@ -53,6 +77,12 @@
         : '';
       const statusBadge = `<span class="badge badge-${u.status === 'active' ? 'active' : 'inactive'}">${u.status === 'active' ? 'Activo' : 'Inactivo'}</span>`;
       const scanPill = `<span class="scan-pill"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>${u.scan_count || 0} escáneos</span>`;
+      const groupBadge = u.group_name
+        ? `<span class="group-badge" style="background:${h(u.group_color||'#00897B')};">
+            <svg viewBox="0 0 24 24" style="width:9px;height:9px;fill:currentColor;"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            ${h(u.group_name)}
+           </span>`
+        : '';
 
       const date = new Date(u.created_at).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
 
@@ -67,7 +97,7 @@
             ${statusBadge}
           </div>
           <div class="user-card-meta">
-            ${blood}${ctBadge}${scanPill}
+            ${blood}${ctBadge}${groupBadge}${scanPill}
           </div>
           <div class="user-card-actions">
             <a href="/profile/${u.id}" target="_blank" class="btn btn-ghost btn-sm">
@@ -100,10 +130,12 @@
     const q  = document.getElementById('search-input').value.toLowerCase();
     const bt = document.getElementById('blood-filter').value;
     const st = document.getElementById('status-filter').value;
+    const gp = document.getElementById('group-filter').value;
     const filtered = allUsers.filter(u =>
       (!q  || u.name.toLowerCase().includes(q)) &&
       (!bt || u.blood_type === bt) &&
-      (!st || u.status === st)
+      (!st || u.status === st) &&
+      (!gp || u.group_id === gp)
     );
     renderUsers(filtered);
   }
@@ -111,6 +143,124 @@
   document.getElementById('search-input').addEventListener('input', applyFilters);
   document.getElementById('blood-filter').addEventListener('change', applyFilters);
   document.getElementById('status-filter').addEventListener('change', applyFilters);
+  document.getElementById('group-filter').addEventListener('change', applyFilters);
+
+  // ─── Groups Modal ─────────────────────────────────────────────────────────────
+  window.openGroupsModal = async function () {
+    await loadGroups();
+    renderGroupsList();
+    document.getElementById('groups-modal').classList.add('show');
+  };
+
+  window.closeGroupsModal = function () {
+    document.getElementById('groups-modal').classList.remove('show');
+    cancelGroupForm();
+  };
+
+  function renderGroupsList() {
+    const list = document.getElementById('groups-list');
+    if (!allGroups.length) {
+      list.innerHTML = '<p style="font-size:.82rem;color:var(--text-muted);text-align:center;padding:.5rem;">No hay grupos creados aún</p>';
+      return;
+    }
+    list.innerHTML = allGroups.map(g => `
+      <div class="group-item" id="gitem-${g.id}">
+        <div class="group-item-color" style="background:${h(g.color||'#00897B')};"></div>
+        <div class="group-item-info">
+          <div class="group-item-name">${h(g.name)}</div>
+          ${g.description ? `<div class="group-item-desc">${h(g.description)}</div>` : ''}
+        </div>
+        <span class="group-item-count">${g.user_count || 0} perfiles</span>
+        <div class="group-item-actions">
+          <button class="btn btn-ghost-muted btn-sm" style="padding:.25rem .5rem;" onclick="editGroup('${g.id}')">
+            <svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:currentColor;"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          </button>
+          <button class="btn btn-danger btn-sm" style="padding:.25rem .5rem;" onclick="deleteGroup('${g.id}','${h(g.name)}')">
+            <svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:currentColor;"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          </button>
+        </div>
+      </div>`).join('');
+  }
+
+  window.showGroupForm = function (id) {
+    editingGroupId = null;
+    selectedColor = '#00897B';
+    document.getElementById('gf-name').value = '';
+    document.getElementById('gf-desc').value = '';
+    updateSwatches('#00897B');
+    document.getElementById('group-form-wrap').style.display = 'block';
+    document.getElementById('show-group-form-btn').style.display = 'none';
+    document.getElementById('gf-name').focus();
+  };
+
+  window.editGroup = function (id) {
+    const g = allGroups.find(g => g.id === id);
+    if (!g) return;
+    editingGroupId = id;
+    selectedColor = g.color || '#00897B';
+    document.getElementById('gf-name').value = g.name;
+    document.getElementById('gf-desc').value = g.description || '';
+    updateSwatches(selectedColor);
+    document.getElementById('group-form-wrap').style.display = 'block';
+    document.getElementById('show-group-form-btn').style.display = 'none';
+    document.getElementById('gf-name').focus();
+  };
+
+  window.cancelGroupForm = function () {
+    editingGroupId = null;
+    document.getElementById('group-form-wrap').style.display = 'none';
+    document.getElementById('show-group-form-btn').style.display = '';
+  };
+
+  window.saveGroup = async function () {
+    const name = document.getElementById('gf-name').value.trim();
+    const desc = document.getElementById('gf-desc').value.trim();
+    if (!name) { toast('El nombre es requerido', 'error'); return; }
+
+    const body = { name, description: desc, color: selectedColor };
+    const url  = editingGroupId ? `/api/admin/groups/${editingGroupId}` : '/api/admin/groups';
+    const method = editingGroupId ? 'PUT' : 'POST';
+
+    try {
+      const res  = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const data = await res.json();
+      if (!data.success && !data.id) { toast(data.error || 'Error', 'error'); return; }
+      toast(editingGroupId ? 'Grupo actualizado' : 'Grupo creado', 'success');
+      cancelGroupForm();
+      await loadGroups();
+      renderGroupsList();
+      await loadUsers();
+    } catch {
+      toast('Error al guardar grupo', 'error');
+    }
+  };
+
+  window.deleteGroup = async function (id, name) {
+    if (!confirm(`¿Eliminar el grupo "${name}"? Los perfiles asignados quedarán sin grupo.`)) return;
+    try {
+      await fetch(`/api/admin/groups/${id}`, { method: 'DELETE' });
+      toast('Grupo eliminado', 'success');
+      await loadGroups();
+      renderGroupsList();
+      await loadUsers();
+    } catch {
+      toast('Error al eliminar grupo', 'error');
+    }
+  };
+
+  // Color swatch picker
+  document.getElementById('color-picker').addEventListener('click', e => {
+    const swatch = e.target.closest('.color-swatch');
+    if (!swatch) return;
+    selectedColor = swatch.dataset.color;
+    updateSwatches(selectedColor);
+  });
+
+  function updateSwatches(color) {
+    document.querySelectorAll('.color-swatch').forEach(s => {
+      s.classList.toggle('selected', s.dataset.color === color);
+    });
+  }
 
   // ─── QR ──────────────────────────────────────────────────────────────────────
   window.showQr = function (id) {
@@ -118,16 +268,13 @@
     const url = `${location.origin}/profile/${id}`;
     document.getElementById('qr-url-text').textContent = url;
 
-    // Reset image wrap to loader
     const wrap = document.getElementById('qr-image-wrap');
     wrap.innerHTML = '<div class="qr-loader"><div class="spinner"></div><span>Generando QR...</span></div>';
 
-    // Load server-generated QR image
     const img = new Image();
     img.onload = () => {
       wrap.innerHTML = '';
       wrap.appendChild(img);
-      // Set download link
       const dl = document.getElementById('qr-download-btn');
       dl.href = `/api/qr/${id}`;
       dl.download = `qr-${id}.png`;
@@ -142,9 +289,7 @@
     document.getElementById('qr-modal').classList.add('show');
   };
 
-  window.closeQrModal = function () {
-    document.getElementById('qr-modal').classList.remove('show');
-  };
+  window.closeQrModal = function () { document.getElementById('qr-modal').classList.remove('show'); };
 
   window.copyQrUrl = function () {
     const url = document.getElementById('qr-url-text').textContent;
@@ -226,12 +371,13 @@
   };
 
   // ─── Close modals on overlay click ───────────────────────────────────────────
-  ['qr-modal','delete-modal','pw-modal'].forEach(id => {
+  ['qr-modal','delete-modal','pw-modal','groups-modal'].forEach(id => {
     document.getElementById(id).addEventListener('click', e => {
       if (e.target === e.currentTarget) {
-        if (id === 'qr-modal')     closeQrModal();
-        if (id === 'delete-modal') closeDeleteModal();
-        if (id === 'pw-modal')     closePwModal();
+        if (id === 'qr-modal')      closeQrModal();
+        if (id === 'delete-modal')  closeDeleteModal();
+        if (id === 'pw-modal')      closePwModal();
+        if (id === 'groups-modal')  closeGroupsModal();
       }
     });
   });
@@ -251,5 +397,6 @@
     setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; setTimeout(() => t.remove(), 300); }, 3200);
   };
 
+  loadGroups();
   loadUsers();
 })();

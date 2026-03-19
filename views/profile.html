@@ -4,111 +4,214 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#00695C">
-  <title>Perfil Médico de Emergencia</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json">
+  <title>Perfil Médico</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <div class="emergency-banner">
     <span class="pulse-dot"></span>
-    INFORMACIÓN MÉDICA DE EMERGENCIA
+    <span id="t-banner">INFORMACIÓN MÉDICA DE EMERGENCIA</span>
     <span class="pulse-dot"></span>
   </div>
 
   <div class="profile-page">
-    <div id="loader" class="loader" style="color:var(--primary-dark);min-height:60vh;">
+    <!-- Loader -->
+    <div id="loader" class="loader" style="min-height:60vh;">
       <div class="spinner"></div>
-      Cargando información médica...
+      <span id="t-loading">Cargando...</span>
     </div>
 
+    <!-- Error state -->
     <div id="error-state" style="display:none;text-align:center;padding:4rem 1.5rem;max-width:400px;margin:0 auto;">
       <div style="width:72px;height:72px;background:var(--accent-bg);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
         <svg viewBox="0 0 24 24" style="width:36px;height:36px;fill:var(--accent);"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
       </div>
-      <h2 style="font-size:1.1rem;color:var(--text);margin-bottom:.5rem;">Perfil no encontrado</h2>
-      <p style="font-size:.85rem;color:var(--text-muted);">Este enlace no corresponde a ningún perfil registrado o ha sido desactivado.</p>
+      <h2 id="t-notfound" style="font-size:1.1rem;color:var(--text);margin-bottom:.5rem;">Perfil no encontrado</h2>
+      <p id="t-notfound-desc" style="font-size:.85rem;color:var(--text-muted);">Este enlace no corresponde a ningún perfil registrado o ha sido desactivado.</p>
     </div>
 
+    <!-- Profile card -->
     <div id="profile-card" class="profile-wrap" style="display:none;">
+
+      <!-- Language switcher -->
+      <div class="lang-bar">
+        <span class="lang-bar-label">🌐</span>
+        <button class="lang-btn active" onclick="setLang('es')" data-l="es">🇪🇸 ES</button>
+        <button class="lang-btn" onclick="setLang('en')" data-l="en">🇺🇸 EN</button>
+        <button class="lang-btn" onclick="setLang('qu')" data-l="qu">🏔️ QU</button>
+      </div>
+
+      <!-- Hero -->
       <div class="profile-hero">
         <div class="profile-photo-wrap">
           <div id="photo-placeholder" class="profile-photo-placeholder">
             <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
           </div>
-          <img id="profile-photo" class="profile-photo" style="display:none;" alt="Foto">
+          <img id="profile-photo" class="profile-photo" style="display:none;" alt="">
           <span id="blood-badge" class="blood-badge-float" style="display:none;"></span>
         </div>
         <h1 class="profile-name" id="profile-name">—</h1>
         <p class="profile-age" id="profile-age"></p>
       </div>
 
+      <!-- Action bar: Share / Print -->
+      <div class="profile-actions">
+        <button class="btn-paction" onclick="shareProfile()" id="btn-share" style="display:none;">
+          <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+          <span id="t-share">Compartir</span>
+        </button>
+        <a class="btn-paction" id="btn-print-link" href="#" onclick="window.print();return false;">
+          <svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+          <span id="t-print">Imprimir</span>
+        </a>
+      </div>
+
+      <!-- SECTIONS -->
       <div class="profile-sections">
+
+        <!-- Emergency action (what to do FIRST) -->
+        <div class="p-section" id="emergency-action-section" style="display:none;">
+          <div class="p-section-header" style="background:linear-gradient(90deg,#E65100,#FF7043);">
+            <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+            <span id="t-action-header">ACCIÓN DE EMERGENCIA</span>
+          </div>
+          <div class="p-section-body">
+            <div class="emergency-action-box">
+              <div class="emergency-action-title">
+                <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                <span id="t-action-title">Qué hacer primero</span>
+              </div>
+              <div class="emergency-action-text" id="info-emergency-action"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Medical info -->
         <div class="p-section">
           <div class="p-section-header">
             <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
-            Información Médica
+            <span id="t-med-section">Información Médica</span>
           </div>
           <div class="p-section-body">
             <div class="info-grid">
               <div class="info-item">
-                <span class="info-label">Tipo de Sangre</span>
+                <span class="info-label" id="t-blood">Tipo de Sangre</span>
                 <span class="info-value" id="info-blood">—</span>
               </div>
               <div class="info-item">
-                <span class="info-label">Fecha de Nacimiento</span>
+                <span class="info-label" id="t-dob">Fecha de Nacimiento</span>
                 <span class="info-value" id="info-dob">—</span>
               </div>
               <div class="info-item full">
-                <span class="info-label">Alergias</span>
+                <span class="info-label" id="t-allergies">Alergias</span>
                 <div id="info-allergies"></div>
               </div>
               <div class="info-item full">
-                <span class="info-label">Condiciones Médicas</span>
+                <span class="info-label" id="t-conditions">Condiciones Médicas</span>
                 <span class="info-value" id="info-conditions"></span>
               </div>
               <div class="info-item full">
-                <span class="info-label">Medicamentos</span>
+                <span class="info-label" id="t-medications">Medicamentos</span>
                 <span class="info-value" id="info-medications"></span>
               </div>
               <div class="info-item full" id="notes-row" style="display:none;">
-                <span class="info-label">Notas Adicionales</span>
+                <span class="info-label" id="t-notes">Notas Adicionales</span>
                 <span class="info-value" id="info-notes"></span>
               </div>
             </div>
           </div>
         </div>
 
+        <!-- Organ Donor -->
+        <div class="p-section" id="donor-section">
+          <div class="p-section-header">
+            <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg>
+            <span id="t-donor-section">Donante de Órganos</span>
+          </div>
+          <div class="p-section-body">
+            <div id="donor-badge-wrap"></div>
+          </div>
+        </div>
+
+        <!-- Doctor info -->
+        <div class="p-section" id="doctor-section" style="display:none;">
+          <div class="p-section-header" style="background:linear-gradient(90deg,#1565C0,#42A5F5);">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+            <span id="t-doctor-section">Médico Tratante</span>
+          </div>
+          <div class="p-section-body">
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="info-label" id="t-doctor-name">Doctor/a</span>
+                <span class="info-value" id="info-doctor-name"></span>
+              </div>
+              <div class="info-item" id="doctor-phone-row" style="display:none;">
+                <span class="info-label" id="t-doctor-phone">Teléfono</span>
+                <a id="info-doctor-phone" class="info-value" style="color:var(--primary);text-decoration:none;"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Insurance -->
+        <div class="p-section" id="insurance-section" style="display:none;">
+          <div class="p-section-header" style="background:linear-gradient(90deg,#4A148C,#AB47BC);">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            <span id="t-insurance-section">Seguro Médico</span>
+          </div>
+          <div class="p-section-body">
+            <div class="info-grid">
+              <div class="info-item">
+                <span class="info-label" id="t-insurer">Aseguradora</span>
+                <span class="info-value" id="info-insurance-name"></span>
+              </div>
+              <div class="info-item">
+                <span class="info-label" id="t-policy">N° de Póliza</span>
+                <span class="info-value" id="info-insurance-number"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audio -->
         <div class="p-section" id="audio-section" style="display:none;">
           <div class="p-section-header">
             <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-            Mensaje de Voz
+            <span id="t-audio-section">Mensaje de Voz</span>
           </div>
           <div class="p-section-body">
             <div class="audio-wrap">
               <p class="audio-hint">
                 <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
-                Mensaje de voz del titular de la pulsera
+                <span id="t-audio-hint">Mensaje de voz del titular de la pulsera</span>
               </p>
               <audio id="profile-audio" controls preload="metadata"></audio>
             </div>
           </div>
         </div>
 
+        <!-- Emergency contacts -->
         <div class="p-section">
           <div class="p-section-header">
             <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-            Contactos de Emergencia
+            <span id="t-contact-section">Contactos de Emergencia</span>
           </div>
           <div class="p-section-body">
             <div id="location-status" class="loc-status loc-loading">
               <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
               <span id="loc-text">Obteniendo ubicación GPS...</span>
+              <button class="btn-gps-retry" id="btn-gps-retry" onclick="retryGps()" style="display:none;" id="t-retry">Reintentar</button>
             </div>
             <div class="contact-list" id="contact-list"></div>
           </div>
         </div>
+
       </div>
 
-      <div class="profile-footer">
+      <div class="profile-footer" id="t-footer">
         Pulsera Médica NFC &bull; Información de emergencia &bull; Confidencial
       </div>
     </div>

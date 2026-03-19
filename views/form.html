@@ -89,8 +89,62 @@
                   <textarea id="medications" name="medications" placeholder="Ej: Metformina 500mg, Losartán 50mg"></textarea>
                 </div>
                 <div class="form-group">
+                  <label>Instrucciones de Emergencia <span style="font-weight:400;color:var(--text-light)">(qué hacer al encontrar a esta persona)</span></label>
+                  <textarea id="emergency_action" name="emergency_action" placeholder="Ej: Llamar al 112. No mover al paciente. Aplicar glucosa si está inconsciente..."></textarea>
+                </div>
+                <div class="form-group">
                   <label>Notas Adicionales</label>
                   <textarea id="notes" name="notes" placeholder="Cualquier información importante adicional..."></textarea>
+                </div>
+                <div class="form-group" style="display:flex;align-items:center;gap:.75rem;padding:.5rem 0;">
+                  <input type="checkbox" id="organ_donor" name="organ_donor" value="1" style="width:18px;height:18px;accent-color:var(--primary);flex-shrink:0;cursor:pointer;">
+                  <label for="organ_donor" style="margin:0;cursor:pointer;font-weight:600;color:var(--text);">
+                    Donante de órganos registrado
+                    <span style="display:block;font-size:.72rem;font-weight:400;color:var(--text-muted);">En caso de fallecimiento, autoriza la donación de órganos</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Doctor & Insurance -->
+            <div class="form-section">
+              <div class="form-section-title">
+                <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.05 15.96 0 13.5 0c-1.23 0-2.32.52-3.11 1.36L12 3.12l1.61-1.76C14.07 .98 14.75.7 15.5.7c1.38 0 2.5 1.12 2.5 2.5 0 .5-.13.97-.36 1.38L10 10.6 5.14 5.94C5.08 5.65 5 5.33 5 5c0-1.38 1.12-2.5 2.5-2.5.75 0 1.43.3 1.89.8L12 6l.41-.45C11.62.52 10.54 0 9.31 0 6.86 0 4.82 2.05 4.82 4.64c0 .48.11.92.18 1.36H3c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h17c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 13H3V8h17v11z"/></svg>
+                Médico y Seguro
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Nombre del Médico Tratante</label>
+                  <input type="text" id="doctor_name" name="doctor_name" placeholder="Ej: Dr. Carlos Méndez">
+                </div>
+                <div class="form-group">
+                  <label>Teléfono del Médico</label>
+                  <input type="tel" id="doctor_phone" name="doctor_phone" placeholder="+521234567890">
+                </div>
+                <div class="form-group">
+                  <label>Nombre del Seguro Médico</label>
+                  <input type="text" id="insurance_name" name="insurance_name" placeholder="Ej: IMSS, ISSSTE, GNP...">
+                </div>
+                <div class="form-group">
+                  <label>Número de Póliza</label>
+                  <input type="text" id="insurance_number" name="insurance_number" placeholder="Ej: 12345678-A">
+                </div>
+              </div>
+            </div>
+
+            <!-- Group -->
+            <div class="form-section">
+              <div class="form-section-title">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                Grupo de Pulsera <span style="font-weight:400;font-size:.8em;color:var(--text-muted)">(opcional)</span>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Asignar a un grupo</label>
+                  <select id="group_id" name="group_id">
+                    <option value="">— Sin grupo —</option>
+                  </select>
+                  <small style="font-size:.7rem;color:var(--text-light);">Agrupa pulseras por empresa, familia, equipo, etc.</small>
                 </div>
               </div>
             </div>
